@@ -1,0 +1,105 @@
+<div class="form-page">
+  <div class="card form-card">
+    <div class="card-header">
+      <h1 class="form-title">Edit client</h1>
+      <p class="form-subtitle">
+        @switch (status()) {
+          @case ('loading') { Loading client... }
+          @case ('ready') { {{ client()?.firstName }} {{ client()?.lastName }} }
+          @case ('notFound') { Client not found }
+          @case ('failed') { The client could not be loaded. }
+        }
+      </p>
+    </div>
+
+    <div class="card-body">
+      @if (status() === 'ready') {
+        <form [formGroup]="clientForm" (ngSubmit)="updatingClient()" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="firstName" class="form-label">First name</label>
+              <input
+                id="firstName"
+                type="text"
+                class="form-control"
+                formControlName="firstName"
+                autocomplete="off"
+                aria-describedby="firstNameError"
+                [attr.aria-invalid]="isFieldInvalid('firstName')"
+                [class.is-invalid]="isFieldInvalid('firstName')"
+              />
+              <div id="firstNameError" class="invalid-feedback">Enter a first name of at least 2 characters.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="lastName" class="form-label">Last name</label>
+              <input
+                id="lastName"
+                type="text"
+                class="form-control"
+                formControlName="lastName"
+                autocomplete="off"
+                aria-describedby="lastNameError"
+                [attr.aria-invalid]="isFieldInvalid('lastName')"
+                [class.is-invalid]="isFieldInvalid('lastName')"
+              />
+              <div id="lastNameError" class="invalid-feedback">Enter a last name of at least 2 characters.</div>
+            </div>
+
+            <div class="col-12">
+              <label for="phone" class="form-label">Phone</label>
+              <input
+                id="phone"
+                type="tel"
+                class="form-control"
+                formControlName="phone"
+                placeholder="+1 513 555 0123"
+                autocomplete="off"
+                aria-describedby="phoneError"
+                [attr.aria-invalid]="isFieldInvalid('phone')"
+                [class.is-invalid]="isFieldInvalid('phone')"
+              />
+              <div id="phoneError" class="invalid-feedback">
+                Enter a phone number of at least 10 characters.
+              </div>
+            </div>
+
+            <div class="col-12">
+              <label for="email" class="form-label">Email</label>
+              <input
+                id="email"
+                type="email"
+                class="form-control"
+                formControlName="email"
+                placeholder="name@example.com"
+                autocomplete="off"
+                aria-describedby="emailError"
+                [attr.aria-invalid]="isFieldInvalid('email')"
+                [class.is-invalid]="isFieldInvalid('email')"
+              />
+              <div id="emailError" class="invalid-feedback">
+                Enter a valid email, like name&#64;example.com.
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <a routerLink="/clients" class="btn btn-cancel">Cancel</a>
+            <button type="submit" class="btn btn-save" [disabled]="saving()">
+              {{ saving() ? 'Saving...' : 'Save changes' }}
+            </button>
+          </div>
+        </form>
+      } @else if (status() === 'notFound') {
+        <p>This client does not exist. It may have been deleted.</p>
+        <a routerLink="/clients" class="btn btn-cancel">Back to clients</a>
+      } @else if (status() === 'failed') {
+        <p>Check that the server is running, then try again.</p>
+        <div class="form-actions">
+          <a routerLink="/clients" class="btn btn-cancel">Back to clients</a>
+          <button type="button" class="btn btn-save" (click)="loadClient()">Try again</button>
+        </div>
+      }
+    </div>
+  </div>
+</div>

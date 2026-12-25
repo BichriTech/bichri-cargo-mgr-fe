@@ -1,0 +1,157 @@
+.sidebar {
+  position: sticky;
+  top: 0;
+  width: 256px;
+  height: 100vh;
+  padding: 24px 16px;
+  overflow-y: auto;
+  color: var(--menu-text);
+  background: var(--menu-bg);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+  margin-bottom: 32px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 12px;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  font-size: 1.3rem;
+  background: var(--form-purple);
+  border-radius: 12px;
+}
+
+.section-title {
+  padding: 0 14px;
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--menu-text-muted);
+}
+
+.items {
+  padding: 0;
+  margin: 0 0 28px;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 0 14px;
+  margin-bottom: 4px;
+  font-weight: 500;
+  color: var(--menu-text);
+  text-decoration: none;
+  border-radius: 12px;
+  transition: background-color 0.15s ease;
+}
+
+.item .bi {
+  font-size: 1.2rem;
+}
+
+.item:hover {
+  background: var(--menu-hover);
+}
+
+.item.active {
+  font-weight: 600;
+  color: #fff;
+  background: var(--form-purple);
+}
+
+.item:focus-visible,
+.brand:focus-visible,
+.toggle:focus-visible {
+  outline: 3px solid #c4a7ff;
+  outline-offset: 2px;
+}
+
+.topbar,
+.backdrop {
+  display: none;
+}
+
+/* Phones and tablets: a top bar, and a menu that slides in */
+@media (max-width: 991.98px) {
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1040;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 64px;
+    padding: 0 12px;
+    color: #fff;
+    background: var(--menu-bg);
+  }
+
+  .topbar-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    font-size: 1.5rem;
+    color: #fff;
+    background: transparent;
+    border: 0;
+    border-radius: 12px;
+  }
+
+  .backdrop {
+    position: fixed;
+    inset: 64px 0 0;
+    z-index: 1040;
+    display: block;
+    background: rgba(8, 6, 12, 0.6);
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 64px;
+    bottom: 0;
+    left: 0;
+    z-index: 1045;
+    width: min(280px, 85vw);
+    height: auto;
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+
+  .sidebar.open {
+    visibility: visible;
+    transform: none;
+  }
+
+  .brand {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .item {
+    transition: none;
+  }
+}

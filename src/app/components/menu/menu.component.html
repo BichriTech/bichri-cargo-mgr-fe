@@ -1,0 +1,44 @@
+<header class="topbar">
+  <button
+    type="button"
+    class="toggle"
+    aria-controls="mainMenu"
+    [attr.aria-expanded]="open()"
+    [attr.aria-label]="open() ? 'Close menu' : 'Open menu'"
+    (click)="toggle()"
+  >
+    <i class="bi" [class.bi-list]="!open()" [class.bi-x-lg]="open()" aria-hidden="true"></i>
+  </button>
+  <span class="topbar-name">Bichri Cargo</span>
+</header>
+
+@if (open()) {
+  <div class="backdrop" (click)="close()"></div>
+}
+
+<nav id="mainMenu" class="sidebar" [class.open]="open()" aria-label="Main menu">
+  <a routerLink="/" class="brand">
+    <span class="brand-icon"><i class="bi bi-box-seam" aria-hidden="true"></i></span>
+    Bichri Cargo
+  </a>
+
+  @for (section of sections; track section.title) {
+    <h2 class="section-title">{{ section.title }}</h2>
+    <ul class="items">
+      @for (item of section.items; track item.link) {
+        <li>
+          <a
+            class="item"
+            [routerLink]="item.link"
+            [class.active]="item.link === activeLink()"
+            [attr.aria-current]="item.link === activeLink() ? 'page' : null"
+            (click)="close()"
+          >
+            <i class="bi {{ item.icon }}" aria-hidden="true"></i>
+            {{ item.label }}
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</nav>

@@ -1,1 +1,263 @@
-/* You can add global styles to this file, and also import other style files */
+/* Light purple form theme, on top of Bootstrap 5.
+   Change the colors and radius here and every form follows. */
+:root {
+  --form-page-bg: #f4f3f7;
+  --form-card-bg: #ffffff;
+  --form-input-bg: #ffffff;
+  --form-border: #8d84a3;
+  --form-purple: #7c3aed;
+  --form-purple-dark: #6425d0;
+  --form-purple-light: #7c3aed;
+  --form-text: #17111f;
+  --form-text-muted: #6b6280;
+  --form-error: #c0203a;
+  --form-radius: 14px;
+  --form-card-radius: 24px;
+  --menu-bg: #120d1b;
+  --menu-hover: #261c39;
+  --menu-text: #e4ddf0;
+  --menu-text-muted: #a99cc2;
+}
+
+/* Page layout: menu on the left, page on the right */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-content {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 991.98px) {
+  .app-layout {
+    display: block;
+  }
+
+  /* The top bar is 64px high */
+  .app-content .form-page {
+    min-height: calc(100vh - 64px);
+  }
+}
+
+/* Page and card */
+.form-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px 16px;
+  background: var(--form-page-bg);
+}
+
+.form-card {
+  width: 100%;
+  max-width: 560px;
+  overflow: hidden;
+  color: var(--form-text);
+  background: var(--form-card-bg);
+  border: 1px solid #dcd7e6;
+  border-radius: var(--form-card-radius);
+  box-shadow: 0 8px 28px rgba(23, 17, 31, 0.1);
+}
+
+.form-card .card-header {
+  padding: 28px;
+  color: #fff;
+  background: var(--form-purple);
+  border: 0;
+  border-radius: 0;
+}
+
+.form-card .card-body {
+  padding: 28px;
+}
+
+.form-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.form-subtitle {
+  margin: 4px 0 0;
+  color: #e9defc;
+}
+
+/* Fields */
+.form-card .form-label {
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--form-text);
+}
+
+.form-card .form-control,
+.form-card .form-select {
+  min-height: 50px;
+  padding-left: 16px;
+  color: var(--form-text);
+  color-scheme: light;
+  background-color: var(--form-input-bg);
+  border: 2px solid var(--form-border);
+  border-radius: var(--form-radius);
+}
+
+.form-card .form-control::placeholder {
+  color: var(--form-text-muted);
+  opacity: 1;
+}
+
+.form-card .form-control:focus,
+.form-card .form-select:focus {
+  border-color: var(--form-purple-light);
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.2);
+}
+
+.form-card .form-control.is-invalid,
+.form-card .form-select.is-invalid {
+  border-color: var(--form-error);
+}
+
+.form-card .invalid-feedback {
+  color: var(--form-error);
+}
+
+/* Save button */
+.btn-save {
+  min-height: 52px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--form-purple);
+  border: 0;
+  border-radius: var(--form-radius);
+  transition: background-color 0.15s ease;
+}
+
+.btn-save:hover,
+.btn-save:active,
+.btn-save:first-child:active {
+  color: #fff;
+  background: var(--form-purple-dark);
+}
+
+.btn-save:focus-visible {
+  color: #fff;
+  background: var(--form-purple-dark);
+  outline: 3px solid var(--form-purple-light);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.btn-save:disabled {
+  color: #fff;
+  background: var(--form-purple);
+  opacity: 0.55;
+}
+
+/* Cancel button and button row */
+.btn-cancel,
+.btn-cancel:first-child:active {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 24px;
+  font-weight: 600;
+  color: var(--form-text);
+  background: transparent;
+  border: 2px solid var(--form-border);
+  border-radius: var(--form-radius);
+}
+
+.btn-cancel:hover {
+  color: var(--form-purple-light);
+  background: transparent;
+  border-color: var(--form-purple-light);
+}
+
+.btn-cancel:focus-visible {
+  color: var(--form-text);
+  outline: 3px solid var(--form-purple-light);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.form-actions .btn {
+  flex: 1;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+/* List pages with AG Grid */
+.list-page {
+  align-items: flex-start;
+}
+
+.form-card.list-card {
+  max-width: 1140px;
+}
+
+.list-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.list-search {
+  flex: 1 1 240px;
+  max-width: 380px;
+}
+
+.list-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+}
+
+.list-grid,
+.list-grid-inner {
+  display: block;
+  width: 100%;
+  height: 560px;
+}
+
+.list-error {
+  padding: 32px 0;
+  text-align: center;
+}
+
+@media (max-width: 575.98px) {
+  .list-card .card-body {
+    padding: 20px 16px;
+  }
+
+  .list-search,
+  .list-add {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  /* Keep the page buttons visible on phones */
+  .list-grid .ag-paging-panel {
+    height: auto;
+  }
+
+  .list-grid .ag-paging-panel-content {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 16px;
+    padding: 10px 8px;
+  }
+}
