@@ -1,0 +1,50 @@
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+}
+
+.action {
+  height: 34px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 10px;
+}
+
+.status {
+  min-width: 68px;
+  color: var(--form-purple-light);
+}
+
+.status.reopen {
+  color: var(--closed-color);
+}
+
+.delete {
+  color: var(--form-error);
+}
+
+.status:hover {
+  color: #fff;
+  background: var(--form-purple);
+}
+
+.status.reopen:hover {
+  color: #fff;
+  background: var(--closed-color);
+}
+
+.delete:hover {
+  color: var(--form-card-bg);
+  background: var(--form-error);
+}
+
+.action:focus-visible {
+  outline: 3px solid var(--form-purple-light);
+  outline-offset: 2px;
+}

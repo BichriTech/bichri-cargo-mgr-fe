@@ -50,6 +50,13 @@ export class MenuComponent {
         { label: 'New account', link: '/accounts/new', icon: 'bi-plus-circle' },
       ],
     },
+    {
+      title: 'Travels',
+      items: [
+        { label: 'All travels', link: '/travels', icon: 'bi-airplane' },
+        { label: 'New travel', link: '/travels/new', icon: 'bi-plus-circle' },
+      ],
+    },
   ];
 
   // Only used on small screens, where the menu slides in

@@ -1,0 +1,62 @@
+<div class="form-page list-page">
+  <div class="card form-card list-card">
+    <div class="card-header">
+      <h1 class="form-title">Travels</h1>
+      <p class="form-subtitle">
+        @if (loading()) {
+          Loading travels...
+        } @else if (loadFailed()) {
+          The list could not be loaded.
+        } @else {
+          {{ travelList().length }} {{ travelList().length === 1 ? 'travel' : 'travels' }}
+        }
+      </p>
+    </div>
+
+    <div class="card-body">
+      @if (loadFailed()) {
+        <div class="list-error" role="alert">
+          <p>The travels could not be loaded. Check that the server is running, then try again.</p>
+          <button type="button" class="btn btn-save px-4" (click)="displayTravels()">Try again</button>
+        </div>
+      } @else {
+        <div class="list-toolbar">
+          <div class="list-search">
+            <label for="travelSearch" class="form-label">Search</label>
+            <input
+              id="travelSearch"
+              type="search"
+              class="form-control"
+              placeholder="Code, provider, route or date"
+              autocomplete="off"
+              [value]="searchText()"
+              (input)="onSearch($event)"
+            />
+          </div>
+          <a routerLink="/travels/new" class="btn btn-save list-add">New travel</a>
+        </div>
+
+        <div class="list-grid">
+          @if (inBrowser()) {
+            <ag-grid-angular
+              class="list-grid-inner"
+              [theme]="theme"
+              [rowData]="travelList()"
+              [columnDefs]="colDefs"
+              [defaultColDef]="defaultColDef"
+              [context]="gridContext"
+              [getRowId]="getRowId"
+              [rowClassRules]="rowClassRules"
+              [quickFilterText]="searchText()"
+              [loading]="loading()"
+              [localeText]="localeText"
+              [pagination]="true"
+              [paginationPageSize]="10"
+              [paginationPageSizeSelector]="pageSizeSelector"
+            />
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

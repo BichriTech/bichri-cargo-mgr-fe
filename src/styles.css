@@ -13,6 +13,8 @@
   --form-error: #c0203a;
   --form-radius: 14px;
   --form-card-radius: 24px;
+  --closed-color: #9a4b00;
+  --closed-bg: #fff1de;
   --menu-bg: #120d1b;
   --menu-hover: #261c39;
   --menu-text: #e4ddf0;
@@ -196,6 +198,11 @@
 }
 
 /* List pages with AG Grid */
+.list-grid .ag-row.row-closed {
+  color: var(--closed-color);
+  background-color: var(--closed-bg);
+}
+
 .list-page {
   align-items: flex-start;
 }

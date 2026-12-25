@@ -6,6 +6,7 @@ import {
   NumberFilterModule,
   PaginationModule,
   QuickFilterModule,
+  RowStyleModule,
   TextFilterModule,
   themeQuartz,
 } from 'ag-grid-community';
@@ -19,6 +20,7 @@ ModuleRegistry.registerModules([
   NumberFilterModule,
   PaginationModule,
   QuickFilterModule,
+  RowStyleModule,
   TextFilterModule,
 ]);
 

@@ -1,0 +1,17 @@
+<div class="actions">
+  @if (params.data.status === 'OPENED' || params.data.status === 'CLOSED') {
+    <button
+      type="button"
+      class="action status"
+      [class.reopen]="params.data.status === 'CLOSED'"
+      [attr.aria-label]="(params.data.status === 'OPENED' ? 'Close travel ' : 'Open travel ') + params.data.travelCode"
+      (click)="onChangeStatus()"
+    >{{ params.data.status === 'OPENED' ? 'Close' : 'Open' }}</button>
+  }
+  <button
+    type="button"
+    class="action delete"
+    [attr.aria-label]="'Delete travel ' + params.data.travelCode"
+    (click)="onDelete()"
+  >Delete</button>
+</div>

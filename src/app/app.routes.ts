@@ -41,5 +41,15 @@ export const routes: Routes = [
     path: 'accounts/new',
     loadComponent: () => import('./components/account-micro/save-account/save-account.component')
       .then(m => m.SaveAccountComponent)
+  },
+  {
+    path: 'travels',
+    loadComponent: () => import('./components/travel-micro/travel-list/travel-list.component')
+      .then(m => m.TravelListComponent)
+  },
+  {
+    path: 'travels/new',
+    loadComponent: () => import('./components/travel-micro/save-travel/save-travel.component')
+      .then(m => m.SaveTravelComponent)
   }
 ];
