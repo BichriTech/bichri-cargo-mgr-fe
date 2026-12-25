@@ -36,6 +36,20 @@ export class MenuComponent {
         { label: 'New client', link: '/clients/new', icon: 'bi-person-plus' },
       ],
     },
+    {
+      title: 'Providers',
+      items: [
+        { label: 'All providers', link: '/providers', icon: 'bi-shop' },
+        { label: 'New provider', link: '/providers/new', icon: 'bi-plus-circle' },
+      ],
+    },
+    {
+      title: 'Accounts',
+      items: [
+        { label: 'All accounts', link: '/accounts', icon: 'bi-wallet2' },
+        { label: 'New account', link: '/accounts/new', icon: 'bi-plus-circle' },
+      ],
+    },
   ];
 
   // Only used on small screens, where the menu slides in

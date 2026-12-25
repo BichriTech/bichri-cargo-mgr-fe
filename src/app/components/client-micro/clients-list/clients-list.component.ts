@@ -1,13 +1,13 @@
 import { afterNextRender, Component, signal } from '@angular/core';
-import { Client } from '../../classes/client';
-import { ClientService } from '../../services/client.service';
-import { ErrorService } from '../../services/error.service';
+import { Client } from '../../../classes/client';
+import { ClientService } from '../../../services/client.service';
+import { ErrorService } from '../../../services/error.service';
 import { Router, RouterLink } from '@angular/router';
 import { AgGridAngular } from 'ag-grid-angular';
 import { ColDef } from 'ag-grid-community';
 import Swal from 'sweetalert2';
 import { ActionCellRenderClientComponentComponent } from '../action-cell-render-client-component/action-cell-render-client-component.component';
-import { gridTheme } from '../../shared/grid-theme';
+import { gridTheme } from '../../../shared/grid-theme';
 
 @Component({
   selector: 'app-clients-list',

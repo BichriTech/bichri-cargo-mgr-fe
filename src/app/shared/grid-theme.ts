@@ -1,7 +1,9 @@
 import {
+  CellStyleModule,
   ClientSideRowModelModule,
   LocaleModule,
   ModuleRegistry,
+  NumberFilterModule,
   PaginationModule,
   QuickFilterModule,
   TextFilterModule,
@@ -11,8 +13,10 @@ import {
 // Only the AG Grid features the app uses, to keep the build small.
 // If the console says a module is missing, import it and add it here.
 ModuleRegistry.registerModules([
+  CellStyleModule,
   ClientSideRowModelModule,
   LocaleModule,
+  NumberFilterModule,
   PaginationModule,
   QuickFilterModule,
   TextFilterModule,

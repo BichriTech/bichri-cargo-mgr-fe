@@ -1,0 +1,14 @@
+<div class="actions">
+  <button
+    type="button"
+    class="action edit"
+    [attr.aria-label]="'Edit ' + params.data.firstName + ' ' + params.data.lastName"
+    (click)="onEdit()"
+  >Edit</button>
+  <button
+    type="button"
+    class="action delete"
+    [attr.aria-label]="'Delete ' + params.data.firstName + ' ' + params.data.lastName"
+    (click)="onDelete()"
+  >Delete</button>
+</div>

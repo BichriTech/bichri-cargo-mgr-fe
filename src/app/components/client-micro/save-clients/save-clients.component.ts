@@ -1,9 +1,9 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import {FormBuilder, FormGroup, Validators, ReactiveFormsModule} from '@angular/forms';
-import { Client } from '../../classes/client';
-import { ClientService } from '../../services/client.service';
+import { Client } from '../../../classes/client';
+import { ClientService } from '../../../services/client.service';
 import { ToastrService } from 'ngx-toastr';
-import { ErrorService } from '../../services/error.service';
+import { ErrorService } from '../../../services/error.service';
 
 @Component({
   selector: 'app-save-clients',

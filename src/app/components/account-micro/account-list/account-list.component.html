@@ -1,0 +1,59 @@
+<div class="form-page list-page">
+  <div class="card form-card list-card">
+    <div class="card-header">
+      <h1 class="form-title">Accounts</h1>
+      <p class="form-subtitle">
+        @if (loading()) {
+          Loading accounts...
+        } @else if (loadFailed()) {
+          The list could not be loaded.
+        } @else {
+          {{ accountList().length }} {{ accountList().length === 1 ? 'account' : 'accounts' }}
+        }
+      </p>
+    </div>
+
+    <div class="card-body">
+      @if (loadFailed()) {
+        <div class="list-error" role="alert">
+          <p>The accounts could not be loaded. Check that the server is running, then try again.</p>
+          <button type="button" class="btn btn-save px-4" (click)="displayAccounts()">Try again</button>
+        </div>
+      } @else {
+        <div class="list-toolbar">
+          <div class="list-search">
+            <label for="accountSearch" class="form-label">Search</label>
+            <input
+              id="accountSearch"
+              type="search"
+              class="form-control"
+              placeholder="Account number, provider or phone"
+              autocomplete="off"
+              [value]="searchText()"
+              (input)="onSearch($event)"
+            />
+          </div>
+          <a routerLink="/accounts/new" class="btn btn-save list-add">New account</a>
+        </div>
+
+        <div class="list-grid">
+          @if (inBrowser()) {
+            <ag-grid-angular
+              class="list-grid-inner"
+              [theme]="theme"
+              [rowData]="accountList()"
+              [columnDefs]="colDefs"
+              [defaultColDef]="defaultColDef"
+              [quickFilterText]="searchText()"
+              [loading]="loading()"
+              [localeText]="localeText"
+              [pagination]="true"
+              [paginationPageSize]="10"
+              [paginationPageSizeSelector]="pageSizeSelector"
+            />
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

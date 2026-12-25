@@ -1,0 +1,60 @@
+<div class="form-page list-page">
+  <div class="card form-card list-card">
+    <div class="card-header">
+      <h1 class="form-title">Providers</h1>
+      <p class="form-subtitle">
+        @if (loading()) {
+          Loading providers...
+        } @else if (loadFailed()) {
+          The list could not be loaded.
+        } @else {
+          {{ providerList().length }} {{ providerList().length === 1 ? 'provider' : 'providers' }}
+        }
+      </p>
+    </div>
+
+    <div class="card-body">
+      @if (loadFailed()) {
+        <div class="list-error" role="alert">
+          <p>The providers could not be loaded. Check that the server is running, then try again.</p>
+          <button type="button" class="btn btn-save px-4" (click)="displayProviders()">Try again</button>
+        </div>
+      } @else {
+        <div class="list-toolbar">
+          <div class="list-search">
+            <label for="providerSearch" class="form-label">Search</label>
+            <input
+              id="providerSearch"
+              type="search"
+              class="form-control"
+              placeholder="Name, phone, email or address"
+              autocomplete="off"
+              [value]="searchText()"
+              (input)="onSearch($event)"
+            />
+          </div>
+          <a routerLink="/providers/new" class="btn btn-save list-add">New provider</a>
+        </div>
+
+        <div class="list-grid">
+          @if (inBrowser()) {
+            <ag-grid-angular
+              class="list-grid-inner"
+              [theme]="theme"
+              [rowData]="providerList()"
+              [columnDefs]="colDefs"
+              [defaultColDef]="defaultColDef"
+              [context]="gridContext"
+              [quickFilterText]="searchText()"
+              [loading]="loading()"
+              [localeText]="localeText"
+              [pagination]="true"
+              [paginationPageSize]="10"
+              [paginationPageSizeSelector]="pageSizeSelector"
+            />
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

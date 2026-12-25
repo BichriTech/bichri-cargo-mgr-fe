@@ -2,52 +2,54 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { Client } from '../../classes/client';
-import { ClientService } from '../../services/client.service';
-import { ErrorService } from '../../services/error.service';
+import { Provider } from '../../../classes/provider';
+import { ProviderService } from '../../../services/provider.service';
+import { ErrorService } from '../../../services/error.service';
 
 @Component({
-  selector: 'app-clients-update',
+  selector: 'app-providers-update',
   imports: [ReactiveFormsModule, RouterLink],
-  templateUrl: './clients-update.component.html',
-  styleUrl: './clients-update.component.css',
+  templateUrl: './providers-update.component.html',
+  styleUrl: './providers-update.component.css',
 })
-export class ClientsUpdateComponent implements OnInit {
+export class ProvidersUpdateComponent implements OnInit {
 
   private fb = inject(FormBuilder);
-  private clientServ = inject(ClientService);
+  private providerServ = inject(ProviderService);
   private toasterServ = inject(ToastrService);
   private errorServ = inject(ErrorService);
   private router = inject(Router);
   private aRoute = inject(ActivatedRoute);
 
-  clientId = Number(this.aRoute.snapshot.params['id']);
-  client = signal<Client | null>(null);
+  providerId = Number(this.aRoute.snapshot.params['id']);
+  provider = signal<Provider | null>(null);
   status = signal<'loading' | 'ready' | 'notFound' | 'failed'>('loading');
   saving = signal(false);
 
-  clientForm: FormGroup = this.fb.group({
+  providerForm: FormGroup = this.fb.group({
     firstName: ['', [Validators.required, Validators.minLength(2)]],
     lastName: ['', [Validators.required, Validators.minLength(2)]],
     phone: ['', [Validators.required, Validators.minLength(10)]],
-    email: ['', [Validators.required, Validators.email]]
+    email: ['', [Validators.required, Validators.email]],
+    snAddress: ['', [Validators.required, Validators.minLength(5)]],
+    usAddress: ['', [Validators.required, Validators.minLength(5)]]
   });
 
   ngOnInit(): void {
-    this.loadClient();
+    this.loadProvider();
   }
 
-  loadClient(): void {
+  loadProvider(): void {
     this.status.set('loading');
 
-    this.clientServ.getClientById(this.clientId).subscribe({
-      next: client => {
-        if (!client) {
+    this.providerServ.getProviderById(this.providerId).subscribe({
+      next: provider => {
+        if (!provider) {
           this.status.set('notFound');
           return;
         }
-        this.client.set(client);
-        this.clientForm.patchValue(client);
+        this.provider.set(provider);
+        this.providerForm.patchValue(provider);
         this.status.set('ready');
       },
       error: error => {
@@ -58,30 +60,30 @@ export class ClientsUpdateComponent implements OnInit {
   }
 
   isFieldInvalid(fieldName: string): boolean {
-    const field = this.clientForm.get(fieldName);
+    const field = this.providerForm.get(fieldName);
     return !!(field && field.invalid && (field.dirty || field.touched));
   }
 
-  updatingClient(): void {
+  updatingProvider(): void {
     if (this.saving()) {
       return;
     }
 
-    if (this.clientForm.invalid) {
+    if (this.providerForm.invalid) {
       // Show the error under every field that needs fixing
-      this.clientForm.markAllAsTouched();
+      this.providerForm.markAllAsTouched();
       return;
     }
 
     this.saving.set(true);
 
-    // Keep the values that are not in the form, like codeClient
-    const updatedClient = { ...this.client(), ...this.clientForm.value };
+    // Keep the values that are not in the form, like codeProvider
+    const updatedProvider = { ...this.provider(), ...this.providerForm.value };
 
-    this.clientServ.updateClient(this.clientId, updatedClient).subscribe({
+    this.providerServ.updateProvider(this.providerId, updatedProvider).subscribe({
       next: () => {
-        this.toasterServ.success('Client updated successfully.', 'Updating client');
-        this.router.navigate(['/clients']);
+        this.toasterServ.success('Provider updated successfully.', 'Updating provider');
+        this.router.navigate(['/providers']);
       },
       error: error => {
         // The form keeps its values so the user can try again
