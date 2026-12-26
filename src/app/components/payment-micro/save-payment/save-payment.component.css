@@ -1,0 +1,20 @@
+.notes {
+  margin-top: 8px;
+}
+
+.notes:empty {
+  display: none;
+}
+
+.notes p {
+  margin: 0;
+}
+
+.words {
+  color: var(--form-text-muted);
+}
+
+.warning {
+  font-weight: 600;
+  color: var(--closed-color);
+}

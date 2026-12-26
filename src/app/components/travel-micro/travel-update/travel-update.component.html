@@ -1,1 +1,121 @@
-<p>travel-update works!</p>
+<div class="form-page">
+  <div class="card form-card">
+    <div class="card-header">
+      <h1 class="form-title">Edit travel</h1>
+      <p class="form-subtitle">
+        @switch (status()) {
+          @case ('loading') { Loading travel... }
+          @case ('ready') { {{ travel()?.travelCode }} }
+          @case ('failed') { The travel could not be loaded. }
+        }
+      </p>
+    </div>
+
+    <div class="card-body">
+      @if (status() === 'failed') {
+        <p>It may have been deleted, or the travel or provider service is not running.</p>
+        <div class="form-actions">
+          <a routerLink="/travels" class="btn btn-cancel">Back to travels</a>
+          <button type="button" class="btn btn-save" (click)="loadTravel()">Try again</button>
+        </div>
+      } @else if (status() === 'ready') {
+        <form [formGroup]="travelForm" (ngSubmit)="updatingTravel()" novalidate>
+          <div class="row g-3">
+            <div class="col-12">
+              <label for="codeProvider" class="form-label">Provider</label>
+              <select
+                id="codeProvider"
+                class="form-select"
+                formControlName="codeProvider"
+                aria-describedby="codeProviderError"
+                [attr.aria-invalid]="isFieldInvalid('codeProvider')"
+                [class.is-invalid]="isFieldInvalid('codeProvider')"
+              >
+                <option value="" disabled>Choose a provider</option>
+                @for (provider of providers(); track provider.codeProvider) {
+                  <option [value]="provider.codeProvider">{{ fullName(provider) }} ({{ provider.phone }})</option>
+                }
+              </select>
+              <div id="codeProviderError" class="invalid-feedback">Choose a provider.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="origin" class="form-label">From</label>
+              <select
+                id="origin"
+                class="form-select"
+                formControlName="origin"
+                aria-describedby="originError"
+                [attr.aria-invalid]="isFieldInvalid('origin')"
+                [class.is-invalid]="isFieldInvalid('origin')"
+              >
+                <option value="" disabled>Choose a place</option>
+                @for (place of places; track place.value) {
+                  <option [value]="place.value">{{ place.label }}</option>
+                }
+              </select>
+              <div id="originError" class="invalid-feedback">Choose where the travel starts.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="destination" class="form-label">To</label>
+              <select
+                id="destination"
+                class="form-select"
+                formControlName="destination"
+                aria-describedby="destinationError"
+                [attr.aria-invalid]="isFieldInvalid('destination', 'samePlace')"
+                [class.is-invalid]="isFieldInvalid('destination', 'samePlace')"
+              >
+                <option value="" disabled>Choose a place</option>
+                @for (place of places; track place.value) {
+                  <option [value]="place.value">{{ place.label }}</option>
+                }
+              </select>
+              <div id="destinationError" class="invalid-feedback">
+                {{ travelForm.hasError('samePlace') ? 'Choose a different place from the start.' : 'Choose where the travel ends.' }}
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="departureDate" class="form-label">Departure date</label>
+              <input
+                id="departureDate"
+                type="date"
+                class="form-control"
+                formControlName="departureDate"
+                aria-describedby="departureDateError"
+                [attr.aria-invalid]="isFieldInvalid('departureDate')"
+                [class.is-invalid]="isFieldInvalid('departureDate')"
+              />
+              <div id="departureDateError" class="invalid-feedback">Choose the departure date.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="arrivalDate" class="form-label">Arrival date</label>
+              <input
+                id="arrivalDate"
+                type="date"
+                class="form-control"
+                formControlName="arrivalDate"
+                aria-describedby="arrivalDateError"
+                [attr.aria-invalid]="isFieldInvalid('arrivalDate', 'arrivalBeforeDeparture')"
+                [class.is-invalid]="isFieldInvalid('arrivalDate', 'arrivalBeforeDeparture')"
+              />
+              <div id="arrivalDateError" class="invalid-feedback">
+                {{ travelForm.hasError('arrivalBeforeDeparture') ? 'The arrival cannot be before the departure.' : 'Choose the arrival date.' }}
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <a routerLink="/travels" class="btn btn-cancel">Cancel</a>
+            <button type="submit" class="btn btn-save" [disabled]="saving()">
+              {{ saving() ? 'Saving...' : 'Save changes' }}
+            </button>
+          </div>
+        </form>
+      }
+    </div>
+  </div>
+</div>

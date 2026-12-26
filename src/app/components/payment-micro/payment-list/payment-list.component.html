@@ -1,0 +1,60 @@
+<div class="form-page list-page">
+  <div class="card form-card list-card">
+    <div class="card-header">
+      <h1 class="form-title">Payments</h1>
+      <p class="form-subtitle">
+        @if (loading()) {
+          Loading payments...
+        } @else if (loadFailed()) {
+          The list could not be loaded.
+        } @else {
+          {{ paymentList().length }} {{ paymentList().length === 1 ? 'payment' : 'payments' }}
+        }
+      </p>
+    </div>
+
+    <div class="card-body">
+      @if (loadFailed()) {
+        <div class="list-error" role="alert">
+          <p>The payments could not be loaded. Check that the server is running, then try again.</p>
+          <button type="button" class="btn btn-save px-4" (click)="displayPayments()">Try again</button>
+        </div>
+      } @else {
+        <div class="list-toolbar">
+          <div class="list-search">
+            <label for="paymentSearch" class="form-label">Search</label>
+            <input
+              id="paymentSearch"
+              type="search"
+              class="form-control"
+              placeholder="Invoice, client or package"
+              autocomplete="off"
+              [value]="searchText()"
+              (input)="onSearch($event)"
+            />
+          </div>
+          <a routerLink="/payments/new" class="btn btn-save list-add">New payment</a>
+        </div>
+
+        <div class="list-grid">
+          @if (inBrowser()) {
+            <ag-grid-angular
+              class="list-grid-inner"
+              [theme]="theme"
+              [rowData]="paymentList()"
+              [columnDefs]="colDefs"
+              [defaultColDef]="defaultColDef"
+              [context]="gridContext"
+              [quickFilterText]="searchText()"
+              [loading]="loading()"
+              [localeText]="localeText"
+              [pagination]="true"
+              [paginationPageSize]="10"
+              [paginationPageSizeSelector]="pageSizeSelector"
+            />
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

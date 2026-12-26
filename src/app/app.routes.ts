@@ -43,6 +43,11 @@ export const routes: Routes = [
       .then(m => m.SaveAccountComponent)
   },
   {
+    path: 'accounts/edit/:id',
+    loadComponent: () => import('./components/account-micro/accounts-update/accounts-update.component')
+      .then(m => m.AccountsUpdateComponent)
+  },
+  {
     path: 'travels',
     loadComponent: () => import('./components/travel-micro/travel-list/travel-list.component')
       .then(m => m.TravelListComponent)
@@ -51,5 +56,36 @@ export const routes: Routes = [
     path: 'travels/new',
     loadComponent: () => import('./components/travel-micro/save-travel/save-travel.component')
       .then(m => m.SaveTravelComponent)
+  },
+  {
+    path: 'travels/edit/:id',
+    loadComponent: () => import('./components/travel-micro/travel-update/travel-update.component')
+      .then(m => m.TravelUpdateComponent)
+  },
+  {
+    path: 'packages',
+    loadComponent: () => import('./components/package-micro/package-list/package-list.component')
+      .then(m => m.PackageListComponent)
+  },
+  {
+    path: 'packages/new',
+    loadComponent: () => import('./components/package-micro/save-package/save-package.component')
+      .then(m => m.SavePackageComponent)
+  },
+  {
+    // The same form, filled in with the package
+    path: 'packages/edit/:id',
+    loadComponent: () => import('./components/package-micro/save-package/save-package.component')
+      .then(m => m.SavePackageComponent)
+  },
+  {
+    path: 'payments',
+    loadComponent: () => import('./components/payment-micro/payment-list/payment-list.component')
+      .then(m => m.PaymentListComponent)
+  },
+  {
+    path: 'payments/new',
+    loadComponent: () => import('./components/payment-micro/save-payment/save-payment.component')
+      .then(m => m.SavePaymentComponent)
   }
 ];

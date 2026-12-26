@@ -1,5 +1,5 @@
 import { afterNextRender, Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AgGridAngular } from 'ag-grid-angular';
 import { ColDef } from 'ag-grid-community';
 import { catchError, forkJoin, of } from 'rxjs';
@@ -9,6 +9,7 @@ import { AccountService } from '../../../services/account.service';
 import { ErrorService } from '../../../services/error.service';
 import { ProviderService } from '../../../services/provider.service';
 import { gridTheme } from '../../../shared/grid-theme';
+import { ActionCellRenderAccountComponent } from '../action-cell-render-account/action-cell-render-account.component';
 
 // One line of the table: the account with its provider's details
 interface AccountRow extends Account {
@@ -27,6 +28,7 @@ export class AccountListComponent {
   private accountServ = inject(AccountService);
   private providerServ = inject(ProviderService);
   private errorServ = inject(ErrorService);
+  private router = inject(Router);
 
   accountList = signal<AccountRow[]>([]);
   loading = signal(true);
@@ -53,6 +55,17 @@ export class AccountListComponent {
       filter: 'agNumberColumnFilter',
       valueFormatter: params => this.money.format(params.value ?? 0),
     },
+    {
+      colId: 'actions',
+      headerName: 'Actions',
+      cellRenderer: ActionCellRenderAccountComponent,
+      sortable: false,
+      filter: false,
+      resizable: false,
+      flex: 0,
+      width: 110,
+      minWidth: 110,
+    },
   ];
 
   defaultColDef: ColDef = {
@@ -66,6 +79,10 @@ export class AccountListComponent {
   localeText = {
     noRowsToShow: 'No accounts yet.',
     noMatchingRows: 'No accounts match your search.',
+  };
+
+  gridContext = {
+    componentParent: this
   };
 
   constructor() {
@@ -107,6 +124,10 @@ export class AccountListComponent {
         this.errorServ.displayError(error);
       }
     });
+  }
+
+  getOneAccount(id: number): void {
+    this.router.navigate(['/accounts/edit', id]);
   }
 
   onSearch(event: Event): void {

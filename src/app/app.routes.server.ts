@@ -11,6 +11,18 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Client
   },
   {
+    path: 'accounts/edit/:id',
+    renderMode: RenderMode.Client
+  },
+  {
+    path: 'travels/edit/:id',
+    renderMode: RenderMode.Client
+  },
+  {
+    path: 'packages/edit/:id',
+    renderMode: RenderMode.Client
+  },
+  {
     path: '**',
     renderMode: RenderMode.Prerender
   }

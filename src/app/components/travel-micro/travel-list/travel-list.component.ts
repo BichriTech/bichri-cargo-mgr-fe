@@ -1,36 +1,23 @@
 import { afterNextRender, Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AgGridAngular } from 'ag-grid-angular';
 import { ColDef, GetRowIdParams, RowClassRules } from 'ag-grid-community';
 import { ToastrService } from 'ngx-toastr';
 import { catchError, forkJoin, of } from 'rxjs';
 import Swal from 'sweetalert2';
 import { Provider } from '../../../classes/provider';
-import { Travel, TRAVEL_PLACES } from '../../../classes/travel';
+import { Travel } from '../../../classes/travel';
 import { ErrorService } from '../../../services/error.service';
 import { ProviderService } from '../../../services/provider.service';
 import { TravelService } from '../../../services/travel.service';
 import { gridTheme } from '../../../shared/grid-theme';
+import { formatDate, placeLabel } from '../../../shared/travel-format';
 import { ActionCellRenderTravelComponent } from '../action-cell-render-travel/action-cell-render-travel.component';
 
 // One line of the table: the travel, ready to read
 interface TravelRow extends Travel {
   providerName: string;
   route: string;
-}
-
-function placeLabel(place: string): string {
-  return TRAVEL_PLACES.find(p => p.value === place?.toUpperCase())?.label ?? place ?? '';
-}
-
-// "2026-05-29" becomes "May 29, 2026"
-function formatDate(date: string): string {
-  if (!date) {
-    return '';
-  }
-  const [year, month, day] = date.split('-').map(Number);
-  return new Date(year, month - 1, day)
-    .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
 // "OPENED" becomes "Opened"
@@ -50,6 +37,7 @@ export class TravelListComponent {
   private travelServ = inject(TravelService);
   private providerServ = inject(ProviderService);
   private toasterServ = inject(ToastrService);
+  private router = inject(Router);
   private errorServ = inject(ErrorService);
 
   // The travels whose status is being changed right now
@@ -94,8 +82,8 @@ export class TravelListComponent {
       filter: false,
       resizable: false,
       flex: 0,
-      width: 188,
-      minWidth: 188,
+      width: 248,
+      minWidth: 248,
       // On wide screens, keep the buttons visible while the table scrolls
       pinned: typeof window !== 'undefined' && window.innerWidth >= 992 ? 'right' : null,
     },
@@ -166,6 +154,10 @@ export class TravelListComponent {
 
   onSearch(event: Event): void {
     this.searchText.set((event.target as HTMLInputElement).value);
+  }
+
+  getOneTravel(id: number): void {
+    this.router.navigate(['/travels/edit', id]);
   }
 
   // Closes an open travel, or opens a closed one, after a confirmation

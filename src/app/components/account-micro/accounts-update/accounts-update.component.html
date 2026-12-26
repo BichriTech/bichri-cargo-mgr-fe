@@ -1,1 +1,52 @@
-<p>accounts-update works!</p>
+<div class="form-page">
+  <div class="card form-card">
+    <div class="card-header">
+      <h1 class="form-title">Edit account</h1>
+      <p class="form-subtitle">
+        @switch (status()) {
+          @case ('loading') { Loading account... }
+          @case ('ready') { {{ details()?.accountDto?.accountNumber }} }
+          @case ('failed') { The account could not be loaded. }
+        }
+      </p>
+    </div>
+
+    <div class="card-body">
+      @if (status() === 'failed') {
+        <p>It may have been deleted, or the account or provider service is not running.</p>
+        <div class="form-actions">
+          <a routerLink="/accounts" class="btn btn-cancel">Back to accounts</a>
+          <button type="button" class="btn btn-save" (click)="loadAccount()">Try again</button>
+        </div>
+      } @else if (status() === 'ready') {
+        <form [formGroup]="accountForm" (ngSubmit)="updatingAccount()" novalidate>
+          <dl class="mb-3">
+            <dt class="form-label">Provider</dt>
+            <dd class="mb-0">{{ details()?.providerDto?.firstName }} {{ details()?.providerDto?.lastName }} ({{ details()?.providerDto?.phone }})</dd>
+          </dl>
+
+          <label for="balance" class="form-label">Account balance (USD)</label>
+          <input
+            id="balance"
+            type="number"
+            class="form-control"
+            formControlName="balance"
+            step="0.01"
+            autocomplete="off"
+            aria-describedby="balanceError"
+            [attr.aria-invalid]="isFieldInvalid('balance')"
+            [class.is-invalid]="isFieldInvalid('balance')"
+          />
+          <div id="balanceError" class="invalid-feedback">Enter an amount with at most 2 decimals.</div>
+
+          <div class="form-actions">
+            <a routerLink="/accounts" class="btn btn-cancel">Cancel</a>
+            <button type="submit" class="btn btn-save" [disabled]="saving()">
+              {{ saving() ? 'Saving...' : 'Save changes' }}
+            </button>
+          </div>
+        </form>
+      }
+    </div>
+  </div>
+</div>

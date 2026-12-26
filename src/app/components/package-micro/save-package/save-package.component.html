@@ -1,0 +1,157 @@
+<div class="form-page">
+  <div class="card form-card">
+    <div class="card-header">
+      <h1 class="form-title">{{ editing ? 'Edit package' : 'New package' }}</h1>
+      <p class="form-subtitle">
+        @switch (status()) {
+          @case ('loading') { {{ editing ? 'Loading package...' : 'Loading clients and travels...' }} }
+          @case ('ready') { {{ current()?.packageCode ?? 'The client gets an email when you save.' }} }
+          @case ('notFound') { Package not found }
+          @case ('failed') { {{ editing ? 'The package could not be loaded.' : 'The clients and travels could not be loaded.' }} }
+        }
+      </p>
+    </div>
+
+    <div class="card-body">
+      @if (status() === 'failed') {
+        <p>Check that the {{ editing ? 'package, client and travel' : 'client and travel' }} services are running, then try again.</p>
+        <button type="button" class="btn btn-save w-100" (click)="loadLists()">Try again</button>
+      } @else if (status() === 'notFound') {
+        <p>This package does not exist. It may have been deleted.</p>
+        <a routerLink="/packages" class="btn btn-cancel w-100">Back to packages</a>
+      } @else if (status() === 'ready' && clients().length === 0) {
+        <p class="mb-0">There is no client with a client code. A package needs one to be saved.</p>
+      } @else if (status() === 'ready' && travels().length === 0) {
+        <p class="mb-0">There is no open travel. Open or add a travel first, then come back.</p>
+      } @else if (status() === 'ready') {
+        <form [formGroup]="packageForm" (ngSubmit)="savingPackage()" novalidate>
+          <div class="row g-3">
+            <div class="col-12">
+              <app-client-picker
+                [clients]="clients()"
+                [selected]="selectedClient()"
+                [invalid]="isFieldInvalid('codeClient')"
+                (selectedChange)="chooseClient($event)"
+              />
+            </div>
+
+            <div class="col-12">
+              <label for="travelCode" class="form-label">Travel</label>
+              <select
+                id="travelCode"
+                class="form-select"
+                formControlName="travelCode"
+                aria-describedby="travelCodeError"
+                [attr.aria-invalid]="isFieldInvalid('travelCode')"
+                [class.is-invalid]="isFieldInvalid('travelCode')"
+              >
+                <option value="" disabled>Choose an open travel</option>
+                @for (travel of travels(); track travel.travelCode) {
+                  <option [value]="travel.travelCode">{{ travelName(travel) }}</option>
+                }
+              </select>
+              <div id="travelCodeError" class="invalid-feedback">Choose a travel.</div>
+            </div>
+
+            <div class="col-12">
+              <label for="details" class="form-label">Description</label>
+              <textarea
+                id="details"
+                class="form-control"
+                formControlName="details"
+                rows="2"
+                maxlength="255"
+                placeholder="What is in the package"
+                aria-describedby="detailsError"
+                [attr.aria-invalid]="isFieldInvalid('details')"
+                [class.is-invalid]="isFieldInvalid('details')"
+              ></textarea>
+              <div id="detailsError" class="invalid-feedback">Describe what is in the package.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="receiveDate" class="form-label">Received date</label>
+              <input
+                id="receiveDate"
+                type="date"
+                class="form-control"
+                formControlName="receiveDate"
+                aria-describedby="receiveDateError"
+                [attr.aria-invalid]="isFieldInvalid('receiveDate')"
+                [class.is-invalid]="isFieldInvalid('receiveDate')"
+              />
+              <div id="receiveDateError" class="invalid-feedback">Choose the date you received the package.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="nbPackage" class="form-label">Number of packages</label>
+              <input
+                id="nbPackage"
+                type="number"
+                class="form-control"
+                formControlName="nbPackage"
+                min="1"
+                step="1"
+                inputmode="numeric"
+                autocomplete="off"
+                aria-describedby="nbPackageError"
+                [attr.aria-invalid]="isFieldInvalid('nbPackage')"
+                [class.is-invalid]="isFieldInvalid('nbPackage')"
+              />
+              <div id="nbPackageError" class="invalid-feedback">Enter a whole number, 1 or more.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="weight" class="form-label">Weight (pounds)</label>
+              <input
+                id="weight"
+                type="number"
+                class="form-control"
+                formControlName="weight"
+                placeholder="0.00"
+                min="0"
+                step="0.01"
+                inputmode="decimal"
+                autocomplete="off"
+                aria-describedby="weightError"
+                [attr.aria-invalid]="isFieldInvalid('weight')"
+                [class.is-invalid]="isFieldInvalid('weight')"
+              />
+              <div id="weightError" class="invalid-feedback">Enter a weight above 0, with at most 2 decimals.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="price" class="form-label">Price (USD)</label>
+              <input
+                id="price"
+                type="number"
+                class="form-control"
+                formControlName="price"
+                placeholder="0.00"
+                min="0"
+                step="0.01"
+                inputmode="decimal"
+                autocomplete="off"
+                aria-describedby="priceError"
+                [attr.aria-invalid]="isFieldInvalid('price')"
+                [class.is-invalid]="isFieldInvalid('price')"
+              />
+              <div id="priceError" class="invalid-feedback">Enter an amount of 0 or more, with at most 2 decimals.</div>
+            </div>
+
+            <div class="col-12">
+              <app-photo-input [savedPhoto]="savedPhoto()" (photoChange)="photoChanged($event)" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <a routerLink="/packages" class="btn btn-cancel">Cancel</a>
+            <button type="submit" class="btn btn-save" [disabled]="saving()">
+              {{ saving() ? 'Saving...' : editing ? 'Save changes' : 'Save package' }}
+            </button>
+          </div>
+        </form>
+      }
+    </div>
+  </div>
+</div>

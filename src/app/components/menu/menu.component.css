@@ -149,6 +149,31 @@
   }
 }
 
+/* Computers: closer lines, so every section fits on the screen */
+@media (min-width: 992px) {
+  .sidebar {
+    padding-top: 18px;
+    padding-bottom: 12px;
+  }
+
+  .brand {
+    margin-bottom: 18px;
+  }
+
+  .section-title {
+    margin-bottom: 4px;
+  }
+
+  .items {
+    margin-bottom: 12px;
+  }
+
+  .item {
+    min-height: 38px;
+    margin-bottom: 2px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sidebar,
   .item {

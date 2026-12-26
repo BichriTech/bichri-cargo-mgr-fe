@@ -39,8 +39,8 @@ export class ClientsListComponent {
       filter: false,
       resizable: false,
       flex: 0,
-      width: 180,
-      minWidth: 180,
+      width: 232,
+      minWidth: 232,
     },
   ];
 
@@ -121,6 +121,10 @@ export class ClientsListComponent {
         });
       }
     });
+  }
+
+  newPackage(clientId: number): void {
+    this.router.navigate(['/packages/new'], { queryParams: { client: clientId } });
   }
 
   getOneClient(id: number): void {

@@ -1,0 +1,46 @@
+@if (selected(); as cargoPackage) {
+  <p class="form-label">Package</p>
+  <div class="chosen">
+    <div class="who">
+      <strong>{{ cargoPackage.clientName }}</strong>
+      <span>{{ cargoPackage.packageCode }}</span>
+      <span>{{ formatMoney(cargoPackage.price) }}</span>
+    </div>
+    <button type="button" class="btn btn-cancel" (click)="change()">Change</button>
+  </div>
+} @else {
+  <label for="packageSearch" class="form-label">Package</label>
+  <input
+    #search
+    id="packageSearch"
+    type="search"
+    class="form-control"
+    placeholder="Search by client, code or description"
+    autocomplete="off"
+    aria-describedby="packageSearchError"
+    [attr.aria-invalid]="invalid()"
+    [class.is-invalid]="invalid()"
+    [value]="searchText()"
+    (input)="onSearch($event)"
+    (keydown.enter)="onEnter($event)"
+  />
+  <div id="packageSearchError" class="invalid-feedback">Search for the package, then choose one.</div>
+
+  @if (results().length) {
+    <ul class="results" aria-label="Packages found">
+      @for (cargoPackage of results(); track cargoPackage.packageCode) {
+        <li>
+          <button type="button" class="result" (click)="choose(cargoPackage)">
+            <strong>{{ cargoPackage.clientName }}</strong>
+            <span>{{ cargoPackage.packageCode }}, {{ formatMoney(cargoPackage.price) }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+    @if (hiddenCount() > 0) {
+      <p class="hint">{{ hiddenCount() }} more. Keep typing to narrow the list.</p>
+    }
+  } @else if (searchText().trim()) {
+    <p class="hint">No unpaid package found. <a routerLink="/packages">See all packages</a></p>
+  }
+}

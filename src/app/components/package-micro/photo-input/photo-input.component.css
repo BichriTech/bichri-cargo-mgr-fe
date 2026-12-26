@@ -1,0 +1,40 @@
+.photo-title {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  margin-bottom: 12px;
+  object-fit: contain;
+  background: #120d1b;
+  border-radius: var(--form-radius);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.buttons .btn {
+  flex: 1 1 160px;
+  white-space: nowrap;
+  padding: 0 12px;
+}
+
+.buttons .bi {
+  margin-right: 6px;
+}
+
+.problem {
+  margin: 8px 0 0;
+  font-size: 0.875em;
+  color: var(--form-error);
+}
+
+.problem:empty {
+  margin: 0;
+}

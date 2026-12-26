@@ -1,0 +1,45 @@
+@if (selected(); as client) {
+  <p class="form-label">Client</p>
+  <div class="chosen">
+    <div class="who">
+      <strong>{{ client.firstName }} {{ client.lastName }}</strong>
+      <span>{{ client.phone }}</span>
+    </div>
+    <button type="button" class="btn btn-cancel" (click)="change()">Change</button>
+  </div>
+} @else {
+  <label for="clientSearch" class="form-label">Client</label>
+  <input
+    #search
+    id="clientSearch"
+    type="search"
+    class="form-control"
+    placeholder="Search by name, phone or email"
+    autocomplete="off"
+    aria-describedby="clientSearchError"
+    [attr.aria-invalid]="invalid()"
+    [class.is-invalid]="invalid()"
+    [value]="searchText()"
+    (input)="onSearch($event)"
+    (keydown.enter)="onEnter($event)"
+  />
+  <div id="clientSearchError" class="invalid-feedback">Search for the client, then choose one.</div>
+
+  @if (results().length) {
+    <ul class="results" aria-label="Clients found">
+      @for (client of results(); track client.id) {
+        <li>
+          <button type="button" class="result" (click)="choose(client)">
+            <strong>{{ client.firstName }} {{ client.lastName }}</strong>
+            <span>{{ client.phone }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+    @if (hiddenCount() > 0) {
+      <p class="hint">{{ hiddenCount() }} more. Keep typing to narrow the list.</p>
+    }
+  } @else if (searchText().trim()) {
+    <p class="hint">No client found. <a routerLink="/clients/new">Add a new client</a></p>
+  }
+}

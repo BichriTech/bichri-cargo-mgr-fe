@@ -1,0 +1,16 @@
+<div class="actions">
+  <button
+    type="button"
+    class="action edit"
+    [attr.aria-label]="'Edit package ' + params.data.packageCode"
+    (click)="onEdit()"
+  >Edit</button>
+  @if (canBePaid(params.data)) {
+    <button
+      type="button"
+      class="action pay"
+      [attr.aria-label]="'Pay package ' + params.data.packageCode"
+      (click)="onPay()"
+    >Pay</button>
+  }
+</div>

@@ -1,0 +1,104 @@
+<div class="form-page">
+  <div class="card form-card">
+    <div class="card-header">
+      <h1 class="form-title">New payment</h1>
+      <p class="form-subtitle">
+        @switch (status()) {
+          @case ('loading') { Loading packages... }
+          @case ('ready') { The package is marked as paid, and its provider is credited. }
+          @case ('failed') { The packages could not be loaded. }
+        }
+      </p>
+    </div>
+
+    <div class="card-body">
+      @if (status() === 'failed') {
+        <p>Check that the package service is running, then try again.</p>
+        <button type="button" class="btn btn-save w-100" (click)="loadPackages()">Try again</button>
+      } @else if (status() === 'ready' && packages().length === 0) {
+        <p>There is no package waiting for a payment.</p>
+        <a routerLink="/packages" class="btn btn-cancel w-100">See all packages</a>
+      } @else if (status() === 'ready') {
+        <form [formGroup]="paymentForm" (ngSubmit)="savingPayment()" novalidate>
+          <div class="row g-3">
+            <div class="col-12">
+              <app-package-picker
+                [packages]="packages()"
+                [selected]="selectedPackage()"
+                [invalid]="isFieldInvalid('packageCode')"
+                (selectedChange)="choosePackage($event)"
+              />
+            </div>
+
+            <div class="col-md-6">
+              <label for="totalAmount" class="form-label">Amount (USD)</label>
+              <input
+                id="totalAmount"
+                type="number"
+                class="form-control"
+                formControlName="totalAmount"
+                placeholder="0.00"
+                min="0"
+                step="0.01"
+                inputmode="decimal"
+                autocomplete="off"
+                aria-describedby="totalAmountError amountNotes"
+                [attr.aria-invalid]="isFieldInvalid('totalAmount')"
+                [class.is-invalid]="isFieldInvalid('totalAmount')"
+              />
+              <div id="totalAmountError" class="invalid-feedback">Enter an amount above 0, with at most 2 decimals.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="invoiceDate" class="form-label">Payment date</label>
+              <input
+                id="invoiceDate"
+                type="date"
+                class="form-control"
+                formControlName="invoiceDate"
+                aria-describedby="invoiceDateError"
+                [attr.aria-invalid]="isFieldInvalid('invoiceDate')"
+                [class.is-invalid]="isFieldInvalid('invoiceDate')"
+              />
+              <div id="invoiceDateError" class="invalid-feedback">Choose the payment date.</div>
+            </div>
+
+            <div id="amountNotes" class="col-12 notes" aria-live="polite">
+              @if (amountWords()) {
+                <p class="words">{{ amountWords() }}</p>
+              }
+              @if (amountWarning()) {
+                <p class="warning">{{ amountWarning() }}</p>
+              }
+            </div>
+
+            <div class="col-12">
+              <label for="paymentMethod" class="form-label">Payment method</label>
+              <select
+                id="paymentMethod"
+                class="form-select"
+                formControlName="paymentMethod"
+                aria-describedby="paymentMethodError"
+                [attr.aria-invalid]="isFieldInvalid('paymentMethod')"
+                [class.is-invalid]="isFieldInvalid('paymentMethod')"
+              >
+                <option value="" disabled>Choose a method</option>
+                @for (method of methods; track method.value) {
+                  <option [value]="method.value">{{ method.label }}</option>
+                }
+              </select>
+              <div id="paymentMethodError" class="invalid-feedback">Choose how the client paid.</div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <a routerLink="/packages" class="btn btn-cancel">Cancel</a>
+            <button type="submit" class="btn btn-save" [disabled]="saving()">
+              {{ saving() ? 'Saving...' : 'Save payment' }}
+            </button>
+          </div>
+        </form>
+      }
+    </div>
+  </div>
+</div>

@@ -11,4 +11,11 @@
     [attr.aria-label]="'Delete ' + params.data.firstName + ' ' + params.data.lastName"
     (click)="onDelete()"
   >Delete</button>
+  <button
+    type="button"
+    class="action package"
+    title="New package"
+    [attr.aria-label]="'New package for ' + params.data.firstName + ' ' + params.data.lastName"
+    (click)="onNewPackage()"
+  ><i class="bi bi-box-seam" aria-hidden="true"></i></button>
 </div>

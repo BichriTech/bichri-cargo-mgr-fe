@@ -1,5 +1,5 @@
 import { afterNextRender, Component, inject, signal } from '@angular/core';
-import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { Provider } from '../../../classes/provider';
@@ -7,20 +7,7 @@ import { TRAVEL_PLACES } from '../../../classes/travel';
 import { ErrorService } from '../../../services/error.service';
 import { ProviderService } from '../../../services/provider.service';
 import { TravelService } from '../../../services/travel.service';
-
-// Rules that compare two fields
-function travelRules(form: AbstractControl): ValidationErrors | null {
-  const { departureDate, arrivalDate, origin, destination } = form.value;
-  const errors: ValidationErrors = {};
-
-  if (departureDate && arrivalDate && arrivalDate < departureDate) {
-    errors['arrivalBeforeDeparture'] = true;
-  }
-  if (origin && origin === destination) {
-    errors['samePlace'] = true;
-  }
-  return Object.keys(errors).length ? errors : null;
-}
+import { travelRules } from '../travel-rules';
 
 @Component({
   selector: 'app-save-travel',

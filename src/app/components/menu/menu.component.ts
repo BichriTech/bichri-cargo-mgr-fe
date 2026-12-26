@@ -57,6 +57,20 @@ export class MenuComponent {
         { label: 'New travel', link: '/travels/new', icon: 'bi-plus-circle' },
       ],
     },
+    {
+      title: 'Packages',
+      items: [
+        { label: 'All packages', link: '/packages', icon: 'bi-box2' },
+        { label: 'New package', link: '/packages/new', icon: 'bi-plus-circle' },
+      ],
+    },
+    {
+      title: 'Payments',
+      items: [
+        { label: 'All payments', link: '/payments', icon: 'bi-cash-coin' },
+        { label: 'New payment', link: '/payments/new', icon: 'bi-plus-circle' },
+      ],
+    },
   ];
 
   // Only used on small screens, where the menu slides in

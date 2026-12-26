@@ -1,0 +1,40 @@
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+}
+
+.action {
+  height: 34px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 10px;
+}
+
+.edit {
+  color: var(--form-purple-light);
+}
+
+.pay {
+  color: var(--pay-color);
+}
+
+.edit:hover {
+  color: #fff;
+  background: var(--form-purple);
+}
+
+.pay:hover {
+  color: #fff;
+  background: var(--pay-color);
+}
+
+.action:focus-visible {
+  outline: 3px solid var(--form-purple-light);
+  outline-offset: 2px;
+}

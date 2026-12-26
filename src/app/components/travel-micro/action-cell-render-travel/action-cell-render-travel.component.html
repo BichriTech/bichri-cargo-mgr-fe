@@ -1,4 +1,10 @@
 <div class="actions">
+  <button
+    type="button"
+    class="action edit"
+    [attr.aria-label]="'Edit travel ' + params.data.travelCode"
+    (click)="onEdit()"
+  >Edit</button>
   @if (params.data.status === 'OPENED' || params.data.status === 'CLOSED') {
     <button
       type="button"

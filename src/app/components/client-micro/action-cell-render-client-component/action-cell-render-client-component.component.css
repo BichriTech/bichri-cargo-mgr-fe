@@ -16,7 +16,8 @@
   border-radius: 10px;
 }
 
-.edit {
+.edit,
+.package {
   color: var(--form-purple-light);
 }
 
@@ -24,7 +25,12 @@
   color: var(--form-error);
 }
 
-.edit:hover {
+.package {
+  font-size: 17px;
+}
+
+.edit:hover,
+.package:hover {
   color: #fff;
   background: var(--form-purple);
 }

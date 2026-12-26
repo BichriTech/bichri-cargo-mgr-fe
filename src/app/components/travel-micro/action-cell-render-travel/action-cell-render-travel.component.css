@@ -16,6 +16,10 @@
   border-radius: 10px;
 }
 
+.edit {
+  color: var(--form-purple-light);
+}
+
 .status {
   min-width: 68px;
   color: var(--form-purple-light);
@@ -29,6 +33,7 @@
   color: var(--form-error);
 }
 
+.edit:hover,
 .status:hover {
   color: #fff;
   background: var(--form-purple);

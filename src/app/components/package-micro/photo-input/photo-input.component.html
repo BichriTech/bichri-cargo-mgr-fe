@@ -1,0 +1,32 @@
+<div class="photo" role="group" aria-labelledby="photoTitle">
+  <p id="photoTitle" class="photo-title">Photo of the package (optional)</p>
+
+  <video #video class="picture" [class.d-none]="camera() !== 'on'" playsinline muted aria-label="Camera view"></video>
+
+  @if (camera() !== 'on' && picture(); as url) {
+    <img class="picture" [src]="url" alt="The photo of the package" (error)="savedPhotoFailed()" />
+  }
+
+  <div class="buttons">
+    @if (camera() === 'on') {
+      <button type="button" class="btn btn-cancel" (click)="closeCamera()">Close camera</button>
+      <button type="button" class="btn btn-save" (click)="takePhoto()">
+        <i class="bi bi-camera" aria-hidden="true"></i> Take photo
+      </button>
+    } @else {
+      <button type="button" class="btn btn-cancel" [disabled]="camera() === 'starting'" (click)="openCamera()">
+        <i class="bi bi-camera" aria-hidden="true"></i>
+        {{ camera() === 'starting' ? 'Opening...' : picture() ? 'Retake photo' : 'Open camera' }}
+      </button>
+      @if (picture()) {
+        <button type="button" class="btn btn-cancel" (click)="removePhoto()">Remove photo</button>
+      } @else {
+        <button type="button" class="btn btn-cancel" (click)="fileInput.click()">Choose a photo</button>
+      }
+    }
+  </div>
+
+  <input #fileInput type="file" accept="image/*" hidden (change)="chooseFile($event)" />
+
+  <p class="problem" role="alert">{{ problem() }}</p>
+</div>

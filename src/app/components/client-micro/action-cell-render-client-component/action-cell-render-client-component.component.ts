@@ -29,4 +29,8 @@ export class ActionCellRenderClientComponentComponent implements ICellRendererAn
   onDelete(): void {
     this.params.context.componentParent.deletingClient(this.params.data);
   }
+
+  onNewPackage(): void {
+    this.params.context.componentParent.newPackage(this.params.data.id);
+  }
 }

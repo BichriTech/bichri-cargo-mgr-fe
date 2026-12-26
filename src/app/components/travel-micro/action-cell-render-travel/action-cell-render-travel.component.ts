@@ -22,6 +22,10 @@ export class ActionCellRenderTravelComponent implements ICellRendererAngularComp
     return true;
   }
 
+  onEdit(): void {
+    this.params.context.componentParent.getOneTravel(this.params.data.id);
+  }
+
   onChangeStatus(): void {
     this.params.context.componentParent.changingStatus(this.params.data);
   }
